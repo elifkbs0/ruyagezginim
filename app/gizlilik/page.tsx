@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <LegalPage title="Gizlilik Politikası" updated="23 Kasım 2026">
+    <LegalPage title="Gizlilik Politikası" updated="3 Aralık 2026">
       <p>
         Bu politika, {SITE_NAME} (ruyagezginim.com) web sitesini ziyaret ettiğinizde hangi bilgilerin toplandığını,
         nasıl kullanıldığını ve haklarınızı açıklar. Siteyi kullanarak bu politikayı kabul etmiş sayılırsınız.
@@ -28,8 +28,7 @@ export default function GizlilikPage() {
           tarayıcı türü ve ziyaret zamanı gibi standart sunucu kayıtlarını tutar.
         </li>
         <li>
-          <strong>Karşılaştırma listesi:</strong> Karşılaştırmaya eklediğiniz ürünler yalnızca kendi tarayıcınızda
-          saklanır, bize gönderilmez.
+          <strong>Görüntülenme sayıları:</strong> Her rüya sayfasının kaç kez okunduğu anonim olarak takip edilir.
         </li>
       </ul>
 
@@ -43,19 +42,11 @@ export default function GizlilikPage() {
           dayanarak reklam sunmak için çerezleri kullanır.
         </li>
         <li>
-          Google&apos;ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer
-          sitelere yaptığınız ziyaretlere göre size reklam sunmasını sağlar.
-        </li>
-        <li>
           Kişiselleştirilmiş reklamları{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
             Google Reklam Ayarları
           </a>{" "}
-          sayfasından kapatabilirsiniz. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini{" "}
-          <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">
-            www.aboutads.info
-          </a>{" "}
-          adresinden devre dışı bırakabilirsiniz.
+          sayfasından kapatabilirsiniz.
         </li>
         <li>
           Google&apos;ın verileri nasıl kullandığı hakkında ayrıntılı bilgi için{" "}
@@ -68,12 +59,6 @@ export default function GizlilikPage() {
       <p>
         Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz; bu durumda reklamlar yine gösterilir
         ancak ilgi alanlarınıza göre kişiselleştirilmez.
-      </p>
-
-      <h2>Üçüncü taraf bağlantıları</h2>
-      <p>
-        Sitede Trendyol, Hepsiburada, Amazon, N11 ve Çiçeksepeti gibi mağazalara bağlantılar bulunur. Bu sitelere
-        geçtiğinizde onların gizlilik politikaları geçerlidir; bu sitelerin uygulamalarından sorumlu değiliz.
       </p>
 
       <h2>KVKK kapsamındaki haklarınız</h2>

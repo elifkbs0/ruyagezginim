@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
-  description: `${SITE_NAME}, Türkiye'nin büyük alışveriş sitelerindeki fiyatları tek aramada karşılaştıran ücretsiz bir araçtır. Rüya gibi fiyatları senin için buluyoruz.`,
+  description: `${SITE_NAME}, Türkiye'nin en kapsamlı rüya tabiri ve burç yorumu sitesidir.`,
   alternates: { canonical: "/hakkimizda" },
 };
 
@@ -13,28 +13,28 @@ export default function HakkimizdaPage() {
   return (
     <LegalPage title="Hakkımızda">
       <p className="text-lg">
-        <strong>{SITE_NAME}</strong>, aynı ürünü beş farklı sitede tek tek aramaktan yorulanlar için kuruldu. Amacımız
-        basit: rüya gibi fiyatları senin yerine bulmak.
+        <strong>{SITE_NAME}</strong>, rüyalarının anlamını merak edenler için kuruldu. Amacımız
+        basit: her rüyayı bilimsel, İslami ve kültürel perspektiften yorumlamak.
       </p>
 
       <h2>Ne yapıyoruz?</h2>
       <p>
-        Trendyol, Hepsiburada, Amazon Türkiye, N11 ve Çiçeksepeti&apos;ndeki fiyatları tek bir aramada yan yana
-        getiriyoruz. Hangi mağazanın daha ucuz olduğunu, indirimin gerçekten ne kadar olduğunu ve fiyatın zaman içinde
-        nasıl değiştiğini görebilirsin.
+        Binlerce rüya tabirini, burç yorumunu ve sembol analizini derleyerek sana sunuyoruz.
+        Her rüya içeriği; genel psikolojik anlam, İslami yorum ve günlük hayata yansımaları
+        başlıkları altında hazırlanmıştır.
       </p>
 
-      <h2>Nasıl çalışır?</h2>
+      <h2>Neden Rüya Gezginim?</h2>
       <ul>
-        <li>Aradığın ürünü yazarsın.</li>
-        <li>Mağazalardaki güncel fiyatları toplar ve en ucuzdan pahalıya sıralarız.</li>
-        <li>Beğendiğin teklife tıklayıp alışverişi doğrudan mağazada tamamlarsın.</li>
+        <li>Rüyanda gördüğün sembolü ararsın.</li>
+        <li>Genel anlam, İslami yorum ve psikolojik yorumu bir arada görürsün.</li>
+        <li>Kategori ve burç sayfalarıyla ilgili içeriklere kolayca ulaşırsın.</li>
       </ul>
 
       <h2>Neden ücretsiz?</h2>
       <p>
-        {SITE_NAME} kullanıcılardan ücret almaz ve üyelik istemez. Sitenin giderleri sayfalarda gösterilen reklamlarla
-        karşılanır. Fiyat sıralamaları reklamlardan etkilenmez.
+        {SITE_NAME} kullanıcılardan ücret almaz ve üyelik istemez. Sitenin giderleri sayfalarda
+        gösterilen reklamlarla karşılanır. İçerik kalitesi reklamlardan etkilenmez.
       </p>
 
       <p>
