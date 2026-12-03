@@ -8,7 +8,6 @@ declare global {
   }
 }
 
-// Responsive display unit "AnaSayfaBanner" in the AdSense account.
 const DEFAULT_SLOT = "2497588283";
 
 interface AdSenseProps {
@@ -19,13 +18,13 @@ interface AdSenseProps {
 
 export function AdSense({ slot = DEFAULT_SLOT, format = "auto", className = "" }: AdSenseProps) {
   useEffect(() => {
-    if (!slot) return; // Slot yoksa manuel birim oluşturma, Auto Ads yeterli
+    if (!slot) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {}
   }, [slot]);
 
-  if (!slot) return null; // Auto Ads modunda boş render et
+  if (!slot) return null;
 
   return (
     <div className={className}>
@@ -41,6 +40,6 @@ export function AdSense({ slot = DEFAULT_SLOT, format = "auto", className = "" }
   );
 }
 
-export function AdSenseBanner({ className = "" }: { className?: string }) {
-  return <AdSense format="auto" className={`my-6 min-h-[100px] ${className}`} />;
+export function AdSenseBanner({ slot, className = "" }: { slot?: string; className?: string }) {
+  return <AdSense slot={slot} format="auto" className={`my-6 min-h-[100px] ${className}`} />;
 }

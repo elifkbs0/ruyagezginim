@@ -1,69 +1,102 @@
-import { Suspense } from "react";
-import { SearchResults } from "@/components/search-results";
+import Link from "next/link";
+import { db } from "@/lib/db";
 import { AdSenseBanner } from "@/components/adsense";
+import { Search, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 
-interface PageProps {
-  searchParams: Promise<{ q?: string; platform?: string; sort?: string }>;
-}
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const params = await searchParams;
-  const q = params.q ?? "";
-  return {
-    title: q ? `"${q}" için fiyat karşılaştırması` : "Ürün Ara",
-    description: q
-      ? `${q} ürününü Trendyol, Hepsiburada, Amazon ve daha fazlasında karşılaştır.`
-      : "Fiyat karşılaştır",
-    robots: { index: false, follow: true },
-  };
+interface PageProps {
+  searchParams: Promise<{ q?: string }>;
 }
 
 export default async function SearchPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const query = params.q ?? "";
-  const platform = params.platform ?? "all";
-  const sort = params.sort ?? "price_asc";
+  const { q } = await searchParams;
+  const query = q?.trim() ?? "";
+
+  const results = query
+    ? await db.dream.findMany({
+        where: {
+          OR: [
+            { keyword: { contains: query } },
+            { title: { contains: query } },
+            { summary: { contains: query } },
+          ],
+        },
+        take: 30,
+        select: { slug: true, title: true, keyword: true, summary: true, positiveSign: true, category: { select: { icon: true, name: true } } },
+        orderBy: { viewCount: "desc" },
+      })
+    : [];
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <nav className="text-xs text-gray-400 flex items-center gap-1 mb-6">
+        <Link href="/" className="hover:text-violet-600">Ana Sayfa</Link>
+        <ChevronRight size={12} />
+        <span className="text-gray-600 font-medium">Arama</span>
+      </nav>
+
+      <form action="/ara" method="GET" className="flex gap-2 mb-8">
+        <div className="flex-1 flex items-center border border-gray-200 rounded-xl px-4 gap-2 focus-within:border-violet-400 bg-white">
+          <Search size={16} className="text-gray-400 shrink-0" />
+          <input
+            name="q"
+            type="text"
+            defaultValue={query}
+            placeholder="Rüyanızı arayın..."
+            className="flex-1 py-3 bg-transparent outline-none text-gray-800 text-sm"
+            autoFocus
+          />
+        </div>
+        <button
+          type="submit"
+          className="text-white font-semibold px-5 py-3 rounded-xl text-sm"
+          style={{ backgroundColor: "#7C3AED" }}
+        >
+          Ara
+        </button>
+      </form>
+
       {query && (
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">
-            <span className="text-orange-600">&ldquo;{query}&rdquo;</span> için
-            fiyat karşılaştırması
-          </h1>
-          <p className="text-gray-500 text-sm mt-1">
-            Trendyol, Hepsiburada, Amazon ve daha fazlasından en iyi fiyatlar
-          </p>
+        <p className="text-sm text-gray-500 mb-6">
+          <strong className="text-gray-800">&ldquo;{query}&rdquo;</strong> için {results.length} sonuç
+        </p>
+      )}
+
+      {results.length > 0 && (
+        <div className="space-y-3">
+          {results.map((dream) => (
+            <Link
+              key={dream.slug}
+              href={`/ruya/${dream.slug}`}
+              className="bg-white border border-gray-100 rounded-xl p-4 flex items-start gap-3 hover:border-violet-300 hover:shadow-sm transition-all group"
+            >
+              <span className="text-xl shrink-0 mt-0.5">{dream.positiveSign ? "✨" : "⚠️"}</span>
+              <div>
+                <div className="text-xs text-violet-600 font-medium mb-0.5">{dream.category.icon} {dream.category.name}</div>
+                <h2 className="font-bold text-gray-900 text-sm group-hover:text-violet-700 mb-1">{dream.title}</h2>
+                <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{dream.summary}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       )}
 
-      <AdSenseBanner />
-
-      <Suspense fallback={<SearchSkeleton />}>
-        <SearchResults query={query} platform={platform} sort={sort} />
-      </Suspense>
-
-      <AdSenseBanner />
-    </div>
-  );
-}
-
-function SearchSkeleton() {
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div key={i} className="bg-white rounded-2xl overflow-hidden border border-gray-200">
-          <div className="skeleton aspect-square" />
-          <div className="p-3 space-y-2">
-            <div className="skeleton h-3 w-3/4" />
-            <div className="skeleton h-3 w-full" />
-            <div className="skeleton h-6 w-1/2" />
-            <div className="skeleton h-8 w-full" />
-          </div>
+      {query && results.length === 0 && (
+        <div className="text-center py-16 text-gray-400">
+          <div className="text-4xl mb-3">🔍</div>
+          <p className="font-medium mb-2">Sonuç bulunamadı</p>
+          <p className="text-sm">Farklı bir kelime deneyin veya kategorilere göz atın.</p>
+          <Link href="/ruya" className="mt-4 inline-block text-sm text-violet-600 font-medium hover:underline">
+            Tüm rüya tabirlerine git →
+          </Link>
         </div>
-      ))}
+      )}
+
+      <AdSenseBanner slot="1234567895" className="mt-10" />
     </div>
   );
 }

@@ -6,60 +6,45 @@ datasource db {
   provider = "sqlite"
 }
 
-model Product {
+model DreamCategory {
   id          String   @id @default(cuid())
   name        String
-  brand       String?
-  category    String
-  imageUrl    String?
-  description String?
   slug        String   @unique
-  viewCount   Int      @default(0)
-  searchCount Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  listings    PlatformListing[]
+  icon        String?
+  description String?
+  dreams      Dream[]
 }
 
-model PlatformListing {
-  id            String   @id @default(cuid())
-  productId     String
-  platform      String   // TRENDYOL, HEPSIBURADA, AMAZON, N11
-  externalId    String
-  url           String
-  currentPrice  Float
-  originalPrice Float?
-  rating        Float?
-  reviewCount   Int?
-  inStock       Boolean  @default(true)
-  seller        String?
-  imageUrl      String?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  priceHistory  PriceHistory[]
+model Dream {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  keyword        String
+  summary        String
+  generalMeaning String
+  islamicMeaning String?
+  psychMeaning   String?
+  positiveSign   Boolean       @default(true)
+  categoryId     String
+  category       DreamCategory @relation(fields: [categoryId], references: [id])
+  viewCount      Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 
-  @@unique([platform, externalId])
-  @@index([productId])
+  @@index([categoryId])
+  @@index([viewCount])
 }
 
-model PriceHistory {
-  id                String   @id @default(cuid())
-  platformListingId String
-  price             Float
-  recordedAt        DateTime @default(now())
-  platformListing   PlatformListing @relation(fields: [platformListingId], references: [id], onDelete: Cascade)
-
-  @@index([platformListingId])
-  @@index([recordedAt])
-}
-
-model SearchLog {
+model Horoscope {
   id        String   @id @default(cuid())
-  query     String
-  count     Int      @default(1)
+  sign      String
+  slug      String   @unique
+  title     String
+  category  String
+  content   String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([query])
+  @@index([sign])
+  @@index([category])
 }

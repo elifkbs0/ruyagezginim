@@ -2,15 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CompareProvider } from "@/components/compare-store";
-import { CompareBar } from "@/components/compare-bar";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const ADSENSE_CLIENT = "ca-pub-8340130505270753";
-const DEFAULT_TITLE = "Rüya Gezginim | Rüya Gibi Fiyatlar, Gerçek Tasarruf";
+const DEFAULT_TITLE = "Rüya Gezginim | Rüya Tabirleri ve Burç Yorumları";
 const DEFAULT_DESCRIPTION =
-  "Rüya gibi fiyatlar burada! Trendyol, Hepsiburada, Amazon, N11 ve Çiçeksepeti fiyatlarını tek aramada karşılaştır, en ucuzunu Rüya Gezginim ile bul.";
+  "Rüyanda gördüklerinin anlamını merak mı ediyorsun? Binlerce rüya tabirini, İslami ve psikolojik yorumları, günlük burç analizlerini Rüya Gezginim'de keşfet.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,16 +19,14 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "rüya gibi fiyatlar",
-    "fiyat karşılaştırma",
-    "en ucuz fiyat",
-    "indirim",
-    "fırsat",
-    "trendyol",
-    "hepsiburada",
-    "amazon türkiye",
-    "n11",
-    "çiçeksepeti",
+    "rüya tabiri",
+    "rüya yorumu",
+    "rüyada görmek ne anlama gelir",
+    "İslami rüya yorumu",
+    "burç yorumu",
+    "günlük burç",
+    "rüya tabirleri",
+    "rüya analizi",
   ],
   openGraph: {
     type: "website",
@@ -53,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EA580C",
+  themeColor: "#7C3AED",
 };
 
 const siteJsonLd = [
@@ -62,7 +58,6 @@ const siteJsonLd = [
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/apple-icon`,
   },
   {
     "@context": "https://schema.org",
@@ -82,7 +77,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <head>
-        {/* Plain tag (not next/script) so the AdSense crawler finds it in the server HTML. */}
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
@@ -91,12 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteJsonLd} />
       </head>
       <body>
-        <CompareProvider>
-          <Header />
-          <main className="min-h-screen pb-16">{children}</main>
-          <Footer />
-          <CompareBar />
-        </CompareProvider>
+        <Header />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
       </body>
     </html>
   );
