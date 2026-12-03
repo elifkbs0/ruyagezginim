@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+export const revalidate = 3600; // saatte bir yeni veri çek
+
 export function generateStaticParams() {
   return Object.keys(SIGNS).map((slug) => ({ slug }));
 }
@@ -53,11 +55,22 @@ export default async function HoroscopePage({ params }: PageProps) {
   });
 
   const categories: Record<string, { label: string; icon: string }> = {
-    kisilik: { label: "Kişilik Özellikleri", icon: "👤" },
-    ask:     { label: "Aşk ve İlişkiler",    icon: "❤️" },
-    kariyer: { label: "Kariyer ve Para",      icon: "💼" },
-    saglik:  { label: "Sağlık",              icon: "🌿" },
-    uyum:    { label: "Burç Uyumları",        icon: "🤝" },
+    // slug formatı (seed)
+    kisilik:      { label: "Kişilik Özellikleri",   icon: "👤" },
+    ask:          { label: "Aşk ve İlişkiler",       icon: "❤️" },
+    kariyer:      { label: "Kariyer ve İş",          icon: "💼" },
+    saglik:       { label: "Sağlık",                 icon: "🌿" },
+    para:         { label: "Para ve Finans",          icon: "💰" },
+    "aralik-2026":{ label: "Aralık 2026 Yorumu",     icon: "📅" },
+    "2027":       { label: "2027 Yılı Yorumu",       icon: "🌟" },
+    // label formatı (generate-horoscopes)
+    "Kişilik Özellikleri":  { label: "Kişilik Özellikleri",   icon: "👤" },
+    "Aşk ve İlişkiler":     { label: "Aşk ve İlişkiler",       icon: "❤️" },
+    "Kariyer ve İş":        { label: "Kariyer ve İş",          icon: "💼" },
+    "Sağlık":               { label: "Sağlık",                 icon: "🌿" },
+    "Para ve Finans":       { label: "Para ve Finans",          icon: "💰" },
+    "Aralık 2026 Yorumu":   { label: "Aralık 2026 Yorumu",     icon: "📅" },
+    "2027 Yılı Yorumu":     { label: "2027 Yılı Yorumu",       icon: "🌟" },
   };
 
   return (
