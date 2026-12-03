@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { AdSenseBanner } from "@/components/adsense";
+import { DreamAnalyzer } from "@/components/dream-analyzer";
 import { Search, TrendingUp, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -82,6 +83,9 @@ export default async function HomePage() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 mt-10 space-y-14">
+
+        {/* Rüya Analiz */}
+        <DreamAnalyzer />
 
         {/* Kategoriler */}
         <section>
